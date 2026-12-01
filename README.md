@@ -2,45 +2,68 @@
 
 ## About
 
-Movie Backlog Tracker is a Kotlin console application that allows users to keep track of movies and their associated actors.
+Movie Backlog Tracker is a Kotlin console application that allows users to organise and manage a personal movie collection and its associated actors.
 
-The idea behind the project is to make it easier to organise a movie collection, keep track of films and manage the actors connected to each movie.
+The application provides functionality for managing movies, tracking viewing progress, managing actor relationships and generating statistical reports.
 
-This project was developed as part of my Software Development Tools module at SETU.
+This project was developed as part of the Software Development Tools module at SETU.
 
 ## Features
 
-- Add movies to the collection
-- Add actors to the collection
-- Associate actors with movies
-- Remove actors from movies
-- Assign unique IDs to movies and actors.
-- Update movie watch status
-- Search and filter entries
-- Update and delete entries
-- View multiple statistics reports for every data model
-- Validate user input to prevent invalid entries
-- Save and load data using JSON persistence
-- JUnit tests to check that the main functionality works correctly
+- Add, view, update and delete movies.
+- Add, view, update and delete actors.
+- Associate actors with movies and remove actors from movies.
+- Maintain unique IDs for movies and actors.
+- Track movie viewing status (Watched / To Watch).
+- Search for movies by title and release year.
+- Search for actors by name and date of birth.
+- Filter movies by genre and viewing status.
+- Generate statistical reports for movies, actors and movie-actor relationships.
+- Validate user input and prevent invalid or duplicate entries.
+- Save and load application data using JSON persistence.
 
 ## Technologies Used
 
 - Kotlin
 - Gradle
 - JUnit 5
-- JSON persistence
+- JaCoCo – Test coverage reporting
+- Detekt – Static code analysis
+- Jackson – JSON serialisation and deserialisation
 - Git and GitHub
+- GitHub Actions – Automated build, testing and code-quality checks
 
 ## Project Structure
 
-The project is organised into separate packages to keep the code organised:
+The project follows a **Layered Architecture**, with responsibilities separated into distinct packages:
 
-- **Model:** Contains the Movie, Actor and MovieActor classes.
-- **Service:** Handles the application's main functionality and manages the data.
-- **Persistence:** Handles saving and loading data.
-- **Main:** Contains the console menu and allows users to interact with the application.
-- **Test:** Handles all of the JUnit testing
+- **Model:** Contains the Movie, Actor and MovieActor data classes.
+- **Service:** Handles application functionality, business logic and data management.
+- **Persistence:** Handles saving and loading application data using JSON.
+- **Utils:** Contains supporting functionality, including user input handling.
+- **Main:** Contains the console menu and manages user interaction.
+- **Test:** Contains JUnit 5 tests for the application's models and services.
 
-## Future Improvements
+## Testing
 
-Further improvements will be made as development continues, with additional functionality, testing and refinements planned for future versions.
+JUnit 5 is used to test the application's functionality and business logic.
+
+Testing covers:
+
+- Movie, actor and relationship management.
+- Create, read, update and delete operations.
+- Searching, filtering and input validation.
+- Report generation and statistical calculations.
+- JSON persistence and data handling.
+- Model behaviour.
+
+JaCoCo is used to measure code coverage, while Detekt performs static code analysis to help maintain code quality.
+
+## GitHub Actions
+
+GitHub Actions automates important project checks, including:
+
+- Gradle build and test execution.
+- JaCoCo test coverage reporting.
+- Detekt static code analysis.
+
