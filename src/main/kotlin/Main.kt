@@ -153,9 +153,8 @@ fun searchMenu() {
 
 fun searchMovie() {
     val title = readNextLine("Enter movie title: ")
-    val releaseYear = readNextYear("Enter release year: ")
 
-    val movie = movieService.searchMovie(title, releaseYear)
+    val movie = movieService.searchMovie(title)
 
     if (movie != null) {
         println(movie.toString())
@@ -163,10 +162,9 @@ fun searchMovie() {
 }
 
 fun searchActor() {
-    val name = readNextLine("Enter actor name: ")
-    val dateOfBirth = readNextDOB("Enter date of birth: ")
 
-    val actor = actorService.searchActor(name, dateOfBirth)
+    val name = readNextLine("Enter actor name: ")
+    val actor = actorService.searchActor(name)
 
     if (actor != null) {
         println(actor.toString())

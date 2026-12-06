@@ -70,13 +70,9 @@ class ActorService(
 
     fun findActorById(actorId: Int): Actor? = actors.find { it.id == actorId }
 
-    fun searchActor(
-        name: String,
-        dateOfBirth: String,
-    ): Actor? =
+    fun searchActor(name: String): Actor? =
         actors.firstOrNull {
-            it.name.equals(name, ignoreCase = true) &&
-                it.dateOfBirth == dateOfBirth
+            it.name.contains(name, ignoreCase = true)
         }
 
     fun filterActorsByName(name: String): List<Actor> =

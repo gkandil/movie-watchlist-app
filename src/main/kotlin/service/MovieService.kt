@@ -47,18 +47,14 @@ class MovieService(
 
     fun findMovieById(movieId: Int): Movie? = movies.find { it.id == movieId }
 
-    fun searchMovie(
-        title: String,
-        releaseYear: Int?,
-    ): Movie? =
+    fun searchMovie(title: String): Movie? =
         movies.firstOrNull {
-            it.title.equals(title, ignoreCase = true) &&
-                it.releaseYear == releaseYear
+            it.title.contains(title, ignoreCase = true)
         }
 
     fun filterMoviesByGenre(genre: String): List<Movie> =
         movies.filter {
-            it.genre.equals(genre, ignoreCase = true)
+            it.genre.contains(genre, ignoreCase = true)
         }
 
     fun markMovieAsWatched(movieId: Int): Boolean {

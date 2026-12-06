@@ -11,17 +11,14 @@ import persistance.Serializer
  * @constructor Initializes the MovieService with the specified [serializerType].
  */
 
-class MovieActorService(
-    serializerType: Serializer,
-) {
+class MovieActorService(serializerType: Serializer, ) {
+
     private var serializer: Serializer = serializerType
 
     private var movieActors = ArrayList<MovieActor>()
 
-    fun addActorToMovie(
-        movieId: Int,
-        actorId: Int,
-    ): Boolean {
+    fun addActorToMovie(movieId: Int, actorId: Int): Boolean {
+
         if (movieActors.any {
                 it.movieId == movieId && it.actorId == actorId
             }
@@ -70,11 +67,7 @@ class MovieActorService(
             .filter { it.actorId == actorId }
             .map { it.movieId }
 
-    fun removeActorFromMovie(
-        movieId: Int,
-        actorId: Int,
-    ): Boolean =
-        movieActors.removeAll {
+    fun removeActorFromMovie(movieId: Int, actorId: Int): Boolean = movieActors.removeAll {
             it.movieId == movieId && it.actorId == actorId
         }
 
