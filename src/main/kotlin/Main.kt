@@ -162,7 +162,6 @@ fun searchMovie() {
 }
 
 fun searchActor() {
-
     val name = readNextLine("Enter actor name: ")
     val actor = actorService.searchActor(name)
 

@@ -100,22 +100,21 @@ class MovieServiceTest {
         }
 
         @Test
-        fun `searches movie by case insensitive title and release year`() {
+        fun `searches movie by partial case insensitive title`() {
             val movie = Movie(title = "The Matrix", releaseYear = 1999)
             val service = MovieService(JSONSerializer(File(tempDir, "find-movie.json")))
             assertTrue(service.addMovie(movie))
 
-            assertSame(movie, service.searchMovie("tHe MaTrIx", 1999))
+            assertSame(movie, service.searchMovie("mAtRi"))
         }
 
         @Test
-        fun `returns null when title or release year does not match`() {
+        fun `returns null when no title matches`() {
             val movie = Movie(title = "The Matrix", releaseYear = 1999)
             val service = MovieService(JSONSerializer(File(tempDir, "find-movie.json")))
             assertTrue(service.addMovie(movie))
 
-            assertNull(service.searchMovie("Unknown", 1999))
-            assertNull(service.searchMovie("The Matrix", 2003))
+            assertNull(service.searchMovie("Unknown"))
         }
 
         @Test
@@ -124,7 +123,7 @@ class MovieServiceTest {
             val service = MovieService(JSONSerializer(File(tempDir, "no-release-year.json")))
             assertTrue(service.addMovie(movie))
 
-            assertSame(movie, service.searchMovie("Untitled Release", null))
+            assertSame(movie, service.searchMovie("Untitled Release"))
         }
     }
 

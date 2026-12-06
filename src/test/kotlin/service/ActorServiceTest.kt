@@ -91,14 +91,13 @@ class ActorServiceTest {
         }
 
         @Test
-        fun `searches actor by case insensitive name and exact date of birth`() {
-            assertSame(actor1, populatedActorService.searchActor("rUsSeLl cRoWe", "07-04-1964"))
+        fun `searches actor by partial case insensitive name`() {
+            assertSame(actor1, populatedActorService.searchActor("sSeLl cR"))
         }
 
         @Test
-        fun `returns null for unknown actor or mismatched date of birth`() {
-            assertNull(populatedActorService.searchActor("Unknown Actor", "01-01-1900"))
-            assertNull(populatedActorService.searchActor("Russell Crowe", "01-01-1900"))
+        fun `returns null when no actor name matches`() {
+            assertNull(populatedActorService.searchActor("Unknown Actor"))
         }
     }
 
